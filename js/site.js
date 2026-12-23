@@ -223,45 +223,6 @@
     itens.forEach(function (el) { el.classList.add('on'); });
   }
 
-  /* ---------- contagem regressiva da feira ---------- */
-  var countdown = document.getElementById('countdown');
-  if (countdown) {
-    var deadline = Date.parse(countdown.getAttribute('data-deadline'));
-    var units = {
-      days: countdown.querySelector('[data-unit="days"]'),
-      hours: countdown.querySelector('[data-unit="hours"]'),
-      minutes: countdown.querySelector('[data-unit="minutes"]'),
-      seconds: countdown.querySelector('[data-unit="seconds"]')
-    };
-    var timer = null;
-
-    function pad(n) { return n < 10 ? '0' + n : String(n); }
-
-    function tick() {
-      var diff = deadline - Date.now();
-
-      if (isNaN(deadline) || diff <= 0) {
-        clearInterval(timer);
-        timer = null;
-        countdown.classList.add('is-past');
-        units.days.textContent = '00';
-        units.hours.textContent = '00';
-        units.minutes.textContent = '00';
-        units.seconds.textContent = '00';
-        return;
-      }
-
-      var s = Math.floor(diff / 1000);
-      units.days.textContent = String(Math.floor(s / 86400));
-      units.hours.textContent = pad(Math.floor((s % 86400) / 3600));
-      units.minutes.textContent = pad(Math.floor((s % 3600) / 60));
-      units.seconds.textContent = pad(s % 60);
-    }
-
-    tick();
-    timer = setInterval(tick, 1000);
-  }
-
   /* ---------- WhatsApp: mensagens centralizadas ----------
      Os links no HTML guardam SÓ o número (https://wa.me/...), então se o
      JS falhar o botão ainda abre a conversa — só vem sem mensagem pronta.
@@ -276,7 +237,6 @@
     imagem: 'Olá! Vim pelo site e quero um orçamento de projeção\n\n' + CAMPOS,
     equipamentos: 'Olá! Vim pelo site e quero orçamento de equipamentos\n\n' + CAMPOS,
     estrutura: 'Olá! Vim pelo site e quero um orçamento de estrutura\n\n' + CAMPOS,
-    feira: 'Olá! Quero agendar uma visita no estande da TAG na Feira Celebrar e Casar.\n\nMelhor dia e horário: ',
     duvida: 'Olá! Vim pelo site e tenho uma dúvida sobre os serviços.\n\n' + CAMPOS,
   };
 

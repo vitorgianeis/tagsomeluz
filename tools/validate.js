@@ -205,18 +205,7 @@ if (posters.length !== 12) problems.push(`esperava 12 posters, achei ${posters.l
 else if (missingPosters.length) problems.push('posters com arquivo ausente: ' + missingPosters.join(', '));
 else ok.push('12 vídeos com poster e arquivo presente');
 
-// 23. seção da feira e contagem regressiva
-if (/id="feira"/.test(html)) ok.push('seção #feira presente');
-else problems.push('seção da feira ausente');
-if (/id="countdown"[^>]*data-deadline="([^"]+)"/.test(html)) {
-  const dl = RegExp.$1;
-  const t = Date.parse(dl);
-  if (isNaN(t)) problems.push('data da feira inválida: ' + dl);
-  else if (t < Date.now()) problems.push('data da feira já passou: ' + dl);
-  else ok.push(`contagem regressiva para ${dl} (${Math.ceil((t - Date.now()) / 86400000)} dias)`);
-} else problems.push('countdown sem data-limite');
-
-// 24. dados pendentes: marcador visível (aviso, não reprova o teste —
+// 23. dados pendentes: marcador visível (aviso, não reprova o teste —
 //     o dado é do cliente e ainda não foi informado)
 const tbds = [...html.matchAll(/class="tbd"[^>]*>([^<]+)</g)].map(m => m[1].trim());
 const warnings = [];

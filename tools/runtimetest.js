@@ -25,10 +25,6 @@ const isMediaGap = m => /Not implemented: HTMLMediaElement/.test(m);
 vc.on('jsdomError', e => { if (!isMediaGap(e.message)) jsErrors.push(e.message); });
 vc.on('error', (...a) => jsErrors.push(a.join(' ')));
 
-const DEADLINE = '2026-11-29T09:00:00-03:00';
-// relógio congelado 2 dias, 5h, 30min e 15s antes da feira
-const FAKE_NOW = Date.parse('2026-11-27T03:29:45-03:00');
-
 const dom = new JSDOM(html, {
   runScripts: 'outside-only',
   url: 'http://127.0.0.1:8765/tagsomeluz/',
@@ -60,16 +56,12 @@ window.HTMLElement.prototype.getBoundingClientRect = function () {
   return { top, bottom: top + 500, left: 0, right: 1200, width: 1200, height: 500, x: 0, y: top };
 };
 
-/* relógio congelado enquanto o script roda (contagem regressiva) */
-window.Date.now = () => FAKE_NOW;
-
 try {
   window.eval(js);
   assert(true, `${jsRef} executou sem estourar`);
 } catch (e) {
   problems.push(`${jsRef} lançou exceção: ${e.message}`);
 }
-window.Date.now = Date.now;
 
 /* ---------- 1. sem JS quebrado ---------- */
 assert(jsErrors.length === 0, 'nenhum erro de JS durante a carga' + (jsErrors.length ? ' → ' + jsErrors.join(' | ') : ''));
@@ -104,9 +96,9 @@ assert(scrollCalls[0] && scrollCalls[0].behavior === 'smooth', 'rolagem com beha
 
 /* link do rodapé também rola */
 scrollCalls.length = 0;
-const footFeira = document.querySelector('.footer-links a[href="#feira"]');
-assert(!!footFeira, 'rodapé tem link pra #feira');
-footFeira.click();
+const footSobre = document.querySelector('.footer-links a[href="#sobre"]');
+assert(!!footSobre, 'rodapé tem link pra #sobre');
+footSobre.click();
 assert(scrollCalls.length === 1, 'link do rodapé também rola a página');
 
 /* ---------- 5. nenhum link interno quebrado ---------- */
@@ -207,26 +199,7 @@ window.dispatchEvent(new window.Event('scroll'));
 assert(!navbar.classList.contains('scrolled'), 'navbar volta a ficar transparente no topo');
 assert(!st.classList.contains('visible'), 'botão topo some no topo da página');
 
-/* ---------- 9. seção da feira ---------- */
-const feira = document.getElementById('feira');
-assert(!!feira, 'seção #feira existe');
-const feiraTxt = feira.textContent;
-['Feira Celebrar e Casar', '29 de novembro de 2026', '9h às 21h', 'A Casa Garcia', 'Gratuita']
-  .forEach(t => assert(feiraTxt.includes(t), `feira traz "${t}"`));
-
-/* ---------- 10. contagem regressiva ---------- */
-const countdown = document.getElementById('countdown');
-assert(!!countdown, '#countdown existe');
-assert(countdown.getAttribute('data-deadline') === DEADLINE, 'countdown com data-limite declarada');
-const unit = u => (countdown.querySelector(`[data-unit="${u}"]`) || {}).textContent;
-assert(unit('days') === '2', `contagem: dias = ${unit('days')} (esperado 2)`);
-assert(unit('hours') === '05', `contagem: horas = ${unit('hours')} (esperado 05)`);
-assert(unit('minutes') === '30', `contagem: minutos = ${unit('minutes')} (esperado 30)`);
-assert(unit('seconds') === '15', `contagem: segundos = ${unit('seconds')} (esperado 15)`);
-assert(!countdown.classList.contains('is-past'), 'evento ainda não passou (sem .is-past)');
-assert(Date.parse(DEADLINE) > Date.now(), 'a data da feira ainda está no futuro');
-
-/* ---------- 11. posters dos 12 vídeos ---------- */
+/* ---------- 9. posters dos 12 vídeos ---------- */
 const posters = [...html.matchAll(/poster="([^"]+)"/g)].map(m => m[1]);
 assert(posters.length === 12, `12 posters declarados (${posters.length})`);
 assert(posters.every(p => p.startsWith('assets/poster/')), 'todos os posters em assets/poster/');

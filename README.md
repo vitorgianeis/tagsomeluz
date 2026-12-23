@@ -14,17 +14,17 @@ Site publicado via **GitHub Pages**: <https://vitorgianeis.github.io/tagsomeluz/
 │   ├── site.css      # estilos e responsividade do site atual
 │   └── style.css     # estilos do site original (só o index1.html usa)
 ├── js/
-│   ├── site.js       # menu, acordeão dos serviços, slider, contagem da feira
+│   ├── site.js       # menu, acordeão dos serviços, slider
 │   └── script.js     # idem, versão original (só o index1.html usa)
 ├── assets/
-│   ├── img/          # fotos do portfólio, equipamentos e o logo
+│   ├── img/          # fotos do portfólio, equipamentos, logo, favicon e og-image.jpg
 │   ├── poster/       # capa de cada vídeo do LED (12 arquivos)
-│   ├── qr/           # qr-whatsapp.svg (usado na página) e qr-site.svg (impresso)
+│   ├── qr/           # qr-whatsapp.svg e qr-site.svg (impresso)
 │   └── video/        # painel de LED (12 mp4)
 ├── robots.txt
 ├── sitemap.xml       # precisa ficar na raiz do domínio
 ├── package.json      # só verificação (npm test) — o site não tem build
-└── tools/            # as 4 rotinas de checagem
+└── tools/            # as 3 rotinas de checagem
 ```
 
 `index.html`, `robots.txt` e `sitemap.xml` ficam na raiz de propósito: o
@@ -77,7 +77,8 @@ Depois abra <http://localhost:8000>.
 | Fotos de cada serviço | `index.html` → painel do serviço → troque o `src` da imagem |
 | Texto dos tipos de equipamento | `index.html` → `<ul class="lista">` do painel correspondente |
 | Imagem do hero | `css/site.css` → `.slide-1` (+ `<link rel="preload">` no `<head>`) |
-| Data/hora da feira | `index.html` → `id="countdown"` → `data-deadline` |
+| Imagem do link (WhatsApp/redes) | `assets/img/og-image.jpg` (1200×630) + metas `og:image`/`twitter:image` em `index.html` |
+| Favicon | `assets/img/favicon.png` |
 
 > As capas dos vídeos saem dos próprios `.mp4` com ffmpeg:
 > `ffmpeg -ss <segundos> -i assets/video/video1.mp4 -frames:v 1 -vf scale=640:-2 -q:v 4 assets/poster/video1.jpg`
@@ -150,10 +151,9 @@ npm test      # roda as quatro checagens
 
 | Script | O que checa |
 | --- | --- |
-| `npm run test:contrast` | Contraste WCAG AA lendo os tokens de `css/site.css` (22 pares) |
-| `npm run test:contrast:feira` | Contraste da seção da feira, sobre composição com alpha (13 pares) |
-| `npm run test:static` | HTML/CSS/JS sem executar nada (50 checagens) |
-| `npm run test:runtime` | Comportamento real em jsdom (70 checagens) |
+| `npm run test:contrast` | Contraste WCAG AA lendo os tokens de `css/site.css` (20 pares) |
+| `npm run test:static` | HTML/CSS/JS sem executar nada (48 checagens) |
+| `npm run test:runtime` | Comportamento real em jsdom (60 checagens) |
 
 Os testes **seguem o que o `index.html` referencia**: se o `<link>` apontar
 pra outro arquivo CSS, o `validate.js` passa a ler aquele.
@@ -161,9 +161,6 @@ pra outro arquivo CSS, o `validate.js` passa a ler aquele.
 O `test:static` imprime uma seção `PENDÊNCIAS` se aparecer algum marcador
 `.tbd` de dado pendente. Hoje não há nenhum — mas é o sinal de que **não dá
 para publicar** enquanto existir.
-
-`test:runtime` simula o relógio na data da feira para conferir a contagem
-regressiva, então ele continua passando com o tempo.
 
 ## Licença
 

@@ -74,14 +74,8 @@ if (problems.length === 0) {
   checa('CTA gradiente · stop médio', WHITE, t('roxo'));
   checa('CTA gradiente · stop claro', WHITE, t('roxo-cla'));
 
-  /* --- badge da feira: roxo 14% sobre o fundo-2 --- */
-  checa('badge roxo-txt / fundo + roxo 14%', t('roxo-txt'), over(t('roxo-txt'), t('fundo-2'), 0.14));
-
   /* --- legenda da faixa: branco sobre a máscara (pior caso: foto branca) --- */
   checa('legenda de foto / máscara 92% sobre branco', WHITE, over(t('fundo'), WHITE, 0.92));
-
-  /* --- números da contagem sobre --super --- */
-  checa('números da contagem sobre --super', WHITE, t('super'));
 
   /* --- foco visível (componente, 3:1) --- */
   checa('anel de foco roxo-txt / --fundo (UI)', t('roxo-txt'), t('fundo'), UI);
